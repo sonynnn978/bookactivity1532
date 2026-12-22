@@ -9,7 +9,7 @@ const math1=['수열 #1~6','수열 #7~11','수열 #12~18','수열 #19~24','수�
   diagnostic: { label: '수분감', grouped: [[0,174,0],[0,140,34]], subjects: ['대수','미적분Ⅰ'], deferred:525 },
   neuron: { label: '뉴런', totals:[42,48], deferred:35 },
   hurdling: { label:'허들링', titles:[math1,math2], initiallyDone:[[1],[1,2,4]] },
-  brain: { label:'2028 브레인크래커 CC', total:30 },
+  brain: { label:'2028 브레인크래커 CC', total:30, startsOn:'2027-01-13' },
   n: { days:15 }
 };
 const feb='2027-02-01', march='2027-03-01', january='2027-01-01';
@@ -107,7 +107,7 @@ function plan(){
       return !!dep&&(pending.some(match)||a.some(match));
     }
     // Give the two Korean lectures their daily slots before using spare time for math.
-    while(count('brain')<2){
+    while(date>=courses.brain.startsOn&&count('brain')<2){
       const lecture=next('brain',[0]);
       if(!lecture||used+lecture.minutes>limit)break;
       put(lecture);
